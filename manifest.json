@@ -1,0 +1,25 @@
+{
+  "name": "Vườn Hoa Xinh Của Bé — 3A3",
+  "short_name": "Vườn Hoa 3A3",
+  "description": "Trò chơi tương tác nhận biết các loài hoa cho bé Lớp Nhà trẻ 3A3",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e7f8eb",
+  "theme_color": "#ec407a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

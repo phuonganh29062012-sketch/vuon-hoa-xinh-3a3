@@ -6,7 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#e7f8eb" />
+<meta name="theme-color" content="#ec407a" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
 <title>Vườn Hoa Xinh Của Bé — Lớp Nhà trẻ 3A3</title>
 <style>
   :root {
@@ -770,6 +772,7 @@
     </div>
   </div>
   <div class="topbar-group">
+    <button class="icon-btn" id="btn-install" onclick="promptInstallApp()" style="display:none;background:#ec407a;color:#fff;" title="Cài làm ứng dụng trên điện thoại">📲<span class="btn-label"> Cài App</span></button>
     <button class="icon-btn" id="btn-bgm" onclick="toggleBgm()" title="Bật/Tắt nhạc nền">🎵<span class="btn-label"> Nhạc: Bật</span></button>
     <button class="icon-btn" id="btn-fs" onclick="toggleFullscreen()" title="Toàn màn hình">⛶<span class="btn-label"> Toàn màn hình</span></button>
   </div>
@@ -1415,6 +1418,33 @@ function replayLastMode() {
 // Init
 buildFlowerGrids();
 document.getElementById("btn-home").style.visibility = "hidden";
+
+// PWA Service Worker & Install App button
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+let deferredPrompt = null;
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone) document.getElementById("btn-install").style.display = "inline-flex";
+});
+if (isIOS && !isStandalone && location.protocol.startsWith("http")) {
+  document.getElementById("btn-install").style.display = "inline-flex";
+}
+function promptInstallApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById("btn-install").style.display = "none";
+    });
+  } else if (isIOS) {
+    alert("Để cài làm Ứng dụng trên iPhone (chơi không cần link, không cần mạng):\n1. Bấm nút Chia sẻ (⬆) ở thanh dưới cùng Safari.\n2. Chọn 'Thêm vào MH chính' (Add to Home Screen) → bấm 'Thêm'.");
+  }
+}
 </script>
 </body>
 </html>
